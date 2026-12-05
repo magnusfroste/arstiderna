@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar and .screen). -->
+  <title>Årstiderna med Kotten – väder och kläder</title>
+  <meta name="description" content="Klä barnet efter vädret, sortera bilder till rätt årstid, följ trädet genom året och gissa vad som händer sen i naturen. För förskolan, allt läses upp.">
+  <meta name="theme-color" content="#3f7d3a">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <div class="progress" id="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"></div>
+      <button class="icon-button" id="home" type="button" aria-label="Till början" hidden>🏠</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten says hello, four pictures to choose from -->
+    <section class="screen" id="start">
+      <button class="hello" id="hello" type="button" aria-label="Lyssna på Kotten">
+        <img src="bilder/kotten-hej.svg" alt="" width="120" height="120">
+        <span class="speak-badge" aria-hidden="true">🗣️</span>
+      </button>
+      <p class="caption" id="hello-text">Hej! Jag heter Kotten. Vad vill du göra? Tryck på en bild.</p>
+      <div class="tiles" id="tiles"></div>
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar (Lpfö 18).</b> Förskolan ska ge varje barn förutsättningar att utveckla förståelse för naturens kretslopp och för hur människor, natur och samhälle påverkar varandra; förmåga att urskilja, utforska, ställa frågor om och samtala om naturvetenskap; och kunskap om växter och djur samt enkla kemiska processer och fysikaliska fenomen. Här: de fyra årstiderna i Sverige i rätt ordning, vad som hör till varje årstid, att man klär sig efter vädret, och vad som händer sen – snö smälter till vatten, vatten fryser till is, ett frö blir en blomma, ägg blir fågelungar, en larv blir en fjäril.</p>
+        <p><b>Fyra lekar, fyra–sex bilder i varje:</b> klä barnet efter vädret (regn, snö, sol), dra bilder till rätt årstid, välj hur trädet ser ut härnäst genom året, och gissa vad som händer sen. Allt läses upp och visas med bilder – barnet behöver inte kunna läsa. Dra eller tryck, båda fungerar. Blir det fel säger Kotten en ledtråd, och efter två försök visar Kotten svaret. Ingen tidtagning, inga poäng att förlora.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Titta ut genom fönstret: vilket väder är det i dag, och vad behöver vi ha på oss när vi går ut?</li>
+          <li>Välj ett träd utanför förskolan och fotografera det en gång varje årstid. Hur ser det ut nu – och sen?</li>
+          <li>Ta in snö i en skål och se vad som händer. Ställ ut vatten en kall natt. Varför blir det så?</li>
+        </ul>
+        <p>Inga konton, ingen reklam, inga uppgifter om barnet. Det enda som sparas är ljudinställningen och hur många omgångar som spelats, och bara på den här enheten.</p>
+        <p>Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+        <p>Bilder: Kotten från Skolappar, övriga bilder ritade av Shipholm och i appens egen kod.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- Play: Kotten (tap to hear the question again) and the activity -->
+    <section class="screen" id="play" hidden>
+      <div class="ask">
+        <button class="kotten-button" id="speak" type="button" aria-label="Lyssna igen">
+          <img id="kotten" src="bilder/kotten-vantar.svg" alt="" width="96" height="96">
+          <span class="speak-badge" aria-hidden="true">🗣️</span>
+        </button>
+        <p class="caption" id="caption" aria-live="polite"></p>
+      </div>
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, and one more time? -->
+    <section class="screen" id="done" hidden>
+      <div class="reward" id="reward" aria-hidden="true">
+        <img src="bilder/kotten-jublar.svg" alt="" width="160" height="160">
+      </div>
+      <p class="stars" id="result" aria-label="Klart!"></p>
+      <p class="caption">Hurra! Du klarade det! Vill du spela en gång till?</p>
+      <div class="done-buttons">
+        <button class="primary" id="again" type="button" aria-label="En gång till">↻</button>
+        <button class="secondary" id="back" type="button" aria-label="Välj en annan lek">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
